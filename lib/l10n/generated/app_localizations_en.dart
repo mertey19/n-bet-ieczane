@@ -475,6 +475,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataSourceRemote => 'Custom API';
 
   @override
+  String get dataSourceIzmirOpenApi =>
+      'İzmir Metropolitan Municipality Open Data';
+
+  @override
+  String dataCoverageCityOnly(String city) {
+    return 'Official duty data is currently available only for $city.';
+  }
+
+  @override
   String get settingsClearCache => 'Clear cache';
 
   @override

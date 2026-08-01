@@ -54,6 +54,7 @@ Future<void> bootstrap() async {
     supabaseUrl: Env.supabaseUrl,
     supabaseAnonKey: Env.supabaseAnonKey,
     remoteApiBaseUrl: Env.remoteApiBaseUrl,
+    izmirOpenApiUrl: Env.izmirOpenApiUrl,
     allowDemoData: Env.allowDemoData,
   );
   if (configErrors.isNotEmpty) {

@@ -11,6 +11,7 @@ import '../../../../core/services/local_cache_service.dart';
 import '../../../favorites/presentation/providers/favorites_providers.dart';
 import '../../../location/presentation/providers/location_providers.dart';
 import '../../data/datasources/cached_pharmacy_duty_data_source.dart';
+import '../../data/datasources/izmir_open_api_pharmacy_duty_data_source.dart';
 import '../../data/datasources/mock_pharmacy_duty_data_source.dart';
 import '../../data/datasources/pharmacy_duty_data_source.dart';
 import '../../data/datasources/remote_pharmacy_duty_data_source.dart';
@@ -32,6 +33,10 @@ final pharmacyDutyDataSourceProvider = Provider<PharmacyDutyDataSource>((ref) {
       return RemotePharmacyDutyDataSource(
         createDioClient(baseUrl: Env.remoteApiBaseUrl),
       );
+    case DutyDataSourceKind.izmirOpenApi:
+      return IzmirOpenApiPharmacyDutyDataSource(
+        createDioClient(baseUrl: Env.izmirOpenApiUrl),
+      );
   }
 });
 
@@ -41,6 +46,9 @@ final cachedPharmacyDutyDataSourceProvider =
       return CachedPharmacyDutyDataSource(
         inner: ref.watch(pharmacyDutyDataSourceProvider),
         cache: ref.watch(localCacheServiceProvider),
+        // Kaynak değişince eski kaynağın taze önbelleği yeni kaynakmış gibi
+        // gösterilmesin (ör. Supabase -> İzmir Açık Veri geçişi).
+        cacheNamespace: AppConfig.dutyDataSource.name,
       );
     });
 

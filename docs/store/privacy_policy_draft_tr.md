@@ -60,14 +60,21 @@ satılmaz.
   favorileriniz ve gezinme davranışınız.
 
 ## Üçüncü taraf servisler
+- **İzmir Büyükşehir Belediyesi Açık Veri API'si:** İzmir nöbetçi eczane
+  adları, adresleri, telefonları, nöbet bölgeleri ve koordinatları belediyenin
+  anonim erişilebilen resmî Açık Veri API'sinden alınır. İstek herhangi bir
+  kullanıcı konumu veya hesap bilgisi içermez; ancak IP adresi ve standart
+  bağlantı bilgileri teknik olarak belediye sunucusuna iletilebilir.
+  https://www.izmir.bel.tr/tr/Projeler/acik-veri-portali/2629/4
 - **Harita karoları:** Harita görüntüleri OpenStreetMap tabanlı bir karo
   sunucusundan yüklenir; bu sırada IP adresiniz ve istenen harita bölgesi
   teknik zorunluluk olarak karo sağlayıcısına iletilir. Ayrıntı için
   OpenStreetMap Vakfı gizlilik politikasına bakabilirsiniz:
   https://osmfoundation.org/wiki/Privacy_Policy
-- **Backend (Supabase):** Nöbetçi eczane listesi, Supabase üzerinde
-  barındırılan veritabanından okunur. Okuma istekleri kimliksizdir; sunucu
-  erişimi satır düzeyi güvenlik (RLS) politikalarıyla sınırlandırılmıştır.
+- **Backend (Supabase):** Kullanıcı açıkça "bilgi hatası bildir" işlemini
+  gönderirse bildirim Supabase üzerinde barındırılan backend'e iletilir.
+  Nöbetçi eczane listesi Supabase'den alınmaz; sunucu erişimi satır düzeyi
+  güvenlik (RLS) politikalarıyla sınırlandırılmıştır.
   Supabase gizlilik politikası: https://supabase.com/privacy
 
 ## Veri güvenliği

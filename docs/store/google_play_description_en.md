@@ -32,6 +32,6 @@ Your location is used only on your device to calculate distances; it is not
 sent to any server or stored permanently without your explicit consent. No
 account is required.
 
-Note: Until an official/authorized data source is connected, the app may run
-with clearly labeled DEMO data. Demo data is fictional and is not real duty
-information.
+Data coverage: The current duty-pharmacy list is provided by the İzmir
+Metropolitan Municipality Open Data API and currently covers İzmir only.
+Information may change, so call the pharmacy to confirm before travelling.

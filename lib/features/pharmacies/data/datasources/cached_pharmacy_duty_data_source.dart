@@ -32,16 +32,18 @@ class CachedPharmacyDutyDataSource implements PharmacyDutyDataSource {
     required this._inner,
     required this._cache,
     this._ttl = AppConfig.cacheTtl,
+    this.cacheNamespace = 'default',
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
   final PharmacyDutyDataSource _inner;
   final LocalCacheService _cache;
   final Duration _ttl;
+  final String cacheNamespace;
   final DateTime Function() _clock;
 
   String _cacheKey(String city, String? district) =>
-      'duty.${toLowerCaseTr(city)}.${district == null ? 'all' : toLowerCaseTr(district)}';
+      'duty.$cacheNamespace.${toLowerCaseTr(city)}.${district == null ? 'all' : toLowerCaseTr(district)}';
 
   Future<CachedDutyResult> fetch({
     required String city,

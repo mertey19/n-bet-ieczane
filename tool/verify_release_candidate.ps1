@@ -11,7 +11,7 @@
 #
 # Nihai karar: PASS / PASS_WITH_WARNINGS / BLOCKED
 # Kesin kural: asagidakilerden herhangi biri BLOCKED uretir:
-#   analyzer hatasi, test hatasi, eksik/gecersiz Supabase production ayari,
+#   analyzer hatasi, test hatasi, eksik/gecersiz production veri kaynagi,
 #   resmi/izinli veri kaynagi onayi eksigi, production mock fallback, localhost
 #   production URL, placeholder application ID*, imzasiz/debug imzali AAB*,
 #   gizlilik politikasi URL'si eksik*, credential verilmisken remote test
@@ -127,15 +127,17 @@ if ($DeviceId) {
 $prodEnvPath = Join-Path $root ".env.production"
 if (Test-Path $prodEnvPath) {
     $prodEnv = @{}
-    Get-Content $prodEnvPath | Where-Object { $_ -match '^\s*[A-Z_]+=' } | ForEach-Object {
+    # [A-Z] aralığı Türkçe Windows kültüründe `I` harfli anahtarları
+    # (IZMIR_*, OFFICIAL_*) dışlayabildiği için kültürden bağımsız ayır.
+    Get-Content $prodEnvPath | Where-Object { $_ -match '^\s*[^#\s=]+=' } | ForEach-Object {
         $pair = $_ -split '=', 2; $prodEnv[$pair[0].Trim()] = $pair[1].Trim()
     }
     $problems = @()
     if ($prodEnv['APP_ENV'] -ne 'production') {
         $problems += 'APP_ENV=production olmali'
     }
-    if ($prodEnv['APP_DATA_SOURCE'] -ne 'supabase') {
-        $problems += 'APP_DATA_SOURCE=supabase olmali'
+    if ($prodEnv['APP_DATA_SOURCE'] -notin @('supabase', 'izmir_open_api')) {
+        $problems += 'APP_DATA_SOURCE supabase veya izmir_open_api olmali'
     }
     if ($prodEnv['APP_DATA_SOURCE'] -eq 'mock' -and $prodEnv['ALLOW_DEMO_DATA'] -ne 'true') {
         $problems += 'mock kaynak ALLOW_DEMO_DATA olmadan'
@@ -149,13 +151,36 @@ if (Test-Path $prodEnvPath) {
             $problems += 'SUPABASE_ANON_KEY eksik veya gecersiz'
         }
     }
-    foreach ($k in @('SUPABASE_URL', 'REMOTE_API_BASE_URL', 'MAP_TILE_URL')) {
+    if ($prodEnv['APP_DATA_SOURCE'] -eq 'izmir_open_api') {
+        if ($prodEnv['IZMIR_OPEN_API_URL'] -ne 'https://openapi.izmir.bel.tr/api/ibb/nobetcieczaneler') {
+            $problems += 'IZMIR_OPEN_API_URL resmi endpoint ile eslesmiyor'
+        }
+    }
+    foreach ($k in @('SUPABASE_URL', 'REMOTE_API_BASE_URL', 'IZMIR_OPEN_API_URL', 'MAP_TILE_URL')) {
         if ($prodEnv[$k] -match 'localhost|127\.0\.0\.1|10\.0\.2\.2') { $problems += "$k localhost" }
     }
     if ($problems) { Add-Check "Production config (.env.production)" BLOCKED ($problems -join '; ') }
     else { Add-Check "Production config (.env.production)" PASS }
 } else {
     Add-Check "Production config (.env.production)" BLOCKED "dosya yok; production derlemesi yapilamaz"
+}
+
+# Resmi İzmir endpoint'i seçiliyse canlı yanıtın temel sözleşmesini doğrula.
+if ((Test-Path $prodEnvPath) -and $prodEnv['APP_DATA_SOURCE'] -eq 'izmir_open_api') {
+    try {
+        $izmirResponse = Invoke-RestMethod -Uri $prodEnv['IZMIR_OPEN_API_URL'] -Method Get -TimeoutSec 20
+        $izmirItems = @($izmirResponse)
+        $firstItem = $izmirItems | Select-Object -First 1
+        if ($izmirItems.Count -gt 0 -and $firstItem.Adi -and $firstItem.Adres -and
+            $firstItem.Telefon -and $firstItem.Bolge -and $firstItem.Tarih -and
+            $firstItem.LokasyonX -and $firstItem.LokasyonY) {
+            Add-Check "Izmir Acik Veri canli API" PASS "$($izmirItems.Count) kayit ve beklenen sema"
+        } else {
+            Add-Check "Izmir Acik Veri canli API" BLOCKED "yanit bos veya beklenen alanlar eksik"
+        }
+    } catch {
+        Add-Check "Izmir Acik Veri canli API" BLOCKED "resmi endpoint erisim testi basarisiz"
+    }
 }
 
 # Herkese acik magazaya cikis icin resmi/izinli veri kaynagi onayi manuel olarak
@@ -322,8 +347,10 @@ if ($hasRemoteCreds) {
         "-File", (Join-Path $root "tool\verify_remote_supabase.ps1")) "rc_remote"
     if ($r.code -eq 0) { Add-Check "Remote Supabase testleri" PASS }
     else { Add-Check "Remote Supabase testleri" BLOCKED "credential verilmisken remote test basarisiz (log: $($r.log))" }
-} else {
+} elseif ((Test-Path $prodEnvPath) -and $prodEnv['APP_DATA_SOURCE'] -eq 'supabase') {
     Add-Check "Remote Supabase testleri" BLOCKED "SUPABASE_URL/ANON_KEY yok - proje magazaya hazir SAYILMAZ"
+} else {
+    Add-Check "Remote Supabase testleri" SKIPPED "etkin nobet kaynagi Supabase degil"
 }
 if ($loadedRemoteFromFile) {
     Remove-Item Env:\SUPABASE_URL -ErrorAction SilentlyContinue

@@ -23,7 +23,8 @@ abstract final class Env {
     'SUPABASE_ANON_KEY',
   );
 
-  /// Nöbet verisi kaynağı: `mock` | `supabase` | `remote`.
+  /// Nöbet verisi kaynağı:
+  /// `mock` | `supabase` | `remote` | `izmir_open_api`.
   static const String dataSource = String.fromEnvironment(
     'APP_DATA_SOURCE',
     defaultValue: 'mock',
@@ -32,6 +33,11 @@ abstract final class Env {
   /// `remote` kaynağı seçildiğinde kullanılacak REST API kök adresi.
   static const String remoteApiBaseUrl = String.fromEnvironment(
     'REMOTE_API_BASE_URL',
+  );
+
+  /// İzmir Büyükşehir Belediyesi anonim nöbetçi eczane endpoint'i.
+  static const String izmirOpenApiUrl = String.fromEnvironment(
+    'IZMIR_OPEN_API_URL',
   );
 
   /// Harita sağlayıcısı: `osm` | `google`.

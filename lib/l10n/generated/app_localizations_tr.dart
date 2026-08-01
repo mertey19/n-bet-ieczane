@@ -474,6 +474,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dataSourceRemote => 'Özel API';
 
   @override
+  String get dataSourceIzmirOpenApi => 'İzmir Büyükşehir Belediyesi Açık Veri';
+
+  @override
+  String dataCoverageCityOnly(String city) {
+    return 'Resmî nöbet verisi şu anda yalnızca $city için sunuluyor.';
+  }
+
+  @override
   String get settingsClearCache => 'Önbelleği temizle';
 
   @override

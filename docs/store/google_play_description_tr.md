@@ -32,6 +32,6 @@ Konumunuz yalnızca mesafeleri hesaplamak için cihazınızda kullanılır; aç�
 izniniz olmadan sunucuya gönderilmez ve kalıcı olarak saklanmaz. Zorunlu
 hesap ve üyelik yoktur.
 
-Not: Uygulama, resmî/izinli bir veri kaynağı bağlanana kadar açıkça
-işaretlenmiş DEMO verilerle çalışabilir. Demo veriler kurgusaldır ve gerçek
-nöbet bilgisi değildir.
+Veri kapsamı: Güncel nöbetçi eczane listesi İzmir Büyükşehir Belediyesi
+Açık Veri API'sinden alınır ve şu anda yalnızca İzmir'i kapsar. Bilgiler
+değişebileceğinden yola çıkmadan önce eczaneyi telefonla doğrulayın.

@@ -86,6 +86,10 @@ Beyan edilecek veri türleri:
 | E-posta | tolbiyy@gmail.com |
 | Gizlilik politikası URL'si | https://mertey19.github.io/nobetci-eczanem/gizlilik/ |
 
+Veri kapsamı mağaza açıklamasında açıkça belirtilmelidir: uygulama şu anda
+yalnızca İzmir için İzmir Büyükşehir Belediyesi Açık Veri API'sinden güncel
+nöbet listesi sunar.
+
 ## 6. Yayın kanalı sırası
 
 1. Internal testing: imzalı AAB'yi yükle, kendi cihazında smoke test

@@ -59,6 +59,7 @@ String sourceDisplayName(AppLocalizations l10n, String source) {
     'json_file' ||
     'csv_file' => l10n.sourceImport,
     'manual' => l10n.sourceManual,
+    'izmir_open_api' => l10n.dataSourceIzmirOpenApi,
     _ => l10n.sourceUnknown,
   };
 }

@@ -8,9 +8,8 @@ kullanım için sadeleştirilmiş **Gece Acil Modu**'nu kullanır.
 **Proje durumu: üretim öncesi beta.** Mimari, testler, build'ler ve veri
 aktarım altyapısı hazır; migration/RLS/RPC/rate-limit davranışları **gerçek
 PostgreSQL üzerinde**, import Edge Function'ı **gerçek Deno çalışma
-zamanında** test edilmiştir. Yayına çıkmak için kalanlar: resmî/izinli veri
-kaynağı, gerçek Supabase projesi ve mağaza keystore'u (bkz.
-[docs/google_play_release.md](docs/google_play_release.md)).
+zamanında** test edilmiştir. Üretim nöbet listesi, İzmir Büyükşehir Belediyesi
+Açık Veri API'sine bağlanmıştır ve şu anda yalnızca İzmir'i kapsar.
 
 > ⚠️ **Demo veri:** Uygulama varsayılan olarak *tamamen kurgusal* demo
 > verisiyle çalışır ve bunu arayüzde **"Demo veri"** rozetiyle, aksiyon
@@ -127,8 +126,9 @@ docs/
 ```
 
 **Veri kaynağı soyutlaması (okuma):** `PharmacyDutyDataSource` — Mock /
-Supabase RPC / REST + hepsini saran `Cached` (TTL 30 dk). `APP_DATA_SOURCE`
-ile seçilir; UI etkilenmez.
+Supabase RPC / özel REST / İzmir Büyükşehir Belediyesi Açık Veri API'si +
+hepsini saran `Cached` (TTL 30 dk). `APP_DATA_SOURCE` ile seçilir; UI
+etkilenmez.
 
 **Veri aktarım soyutlaması (yazma):** `DutyPharmacySourceAdapter` —
 `RestDutyPharmacySourceAdapter`, `JsonFileDutyPharmacySourceAdapter`,
@@ -160,10 +160,11 @@ flutter run --dart-define-from-file=.env
 |---|---|---|
 | `APP_ENV` | `development` \| `staging` \| `production` | `development` |
 | `ALLOW_DEMO_DATA` | Production'da demo verinin AÇIKÇA izni | `false` |
-| `APP_DATA_SOURCE` | `mock` \| `supabase` \| `remote` | `mock` |
+| `APP_DATA_SOURCE` | `mock` \| `supabase` \| `remote` \| `izmir_open_api` | `mock` |
 | `SUPABASE_URL` | Supabase proje URL'i | — |
 | `SUPABASE_ANON_KEY` | Herkese açık (publishable/anon) anahtar | — |
 | `REMOTE_API_BASE_URL` | Özel REST API kökü | — |
+| `IZMIR_OPEN_API_URL` | İzmir Belediyesi resmî nöbet endpoint'i | — |
 | `DUTY_IMPORT_API_URL` | İçe aktarma kaynağı (yönetici araçları) | — |
 | `DUTY_IMPORT_API_TOKEN` | Kaynak API token'ı (mobil pakete girmez) | — |
 | `MAP_PROVIDER` | `osm` \| `google` | `osm` |
@@ -342,8 +343,8 @@ sağlık hizmeti garantisi verilmez.
 
 ## Bilinen sınırlamalar
 
-- **Gerçek nöbet verisi içermez** — resmî/izinli kaynak bağlanana kadar
-  demo modda çalışır ve bunu her katmanda açıkça belirtir.
+- **Veri kapsamı İzmir ile sınırlıdır** — resmî belediye API'si diğer illeri
+  sağlamaz; uygulama başka bir şehre İzmir kaydı atamaz.
 - **Tam Supabase yığını (PostgREST/GoTrue) yerelde doğrulanmadı** — bu
   makinede Docker bulunmadığından SQL/RLS/RPC gömülü PostgreSQL'de, Edge
   Function gerçek Deno + mock istemciyle test edildi; uygulamanın Supabase

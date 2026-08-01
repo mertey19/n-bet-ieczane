@@ -257,7 +257,8 @@ if ($definerCount -le $searchPathCount) {
 $prodEnvPath = Join-Path $root ".env.production"
 if (Test-Path $prodEnvPath) {
     $prodEnv = @{}
-    Get-Content $prodEnvPath | Where-Object { $_ -match '^\s*[A-Z_]+=' } | ForEach-Object {
+    # Türkçe Windows kültüründe [A-Z], `I` içeren env anahtarlarını dışlayabilir.
+    Get-Content $prodEnvPath | Where-Object { $_ -match '^\s*[^#\s=]+=' } | ForEach-Object {
         $pair = $_ -split '=', 2
         $prodEnv[$pair[0].Trim()] = $pair[1].Trim()
     }

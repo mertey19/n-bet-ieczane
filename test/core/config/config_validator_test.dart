@@ -8,6 +8,8 @@ List<String> validate({
   String supabaseUrl = 'https://proje.supabase.co',
   String supabaseAnonKey = 'sb_publishable_ornek',
   String remoteApiBaseUrl = '',
+  String izmirOpenApiUrl =
+      'https://openapi.izmir.bel.tr/api/ibb/nobetcieczaneler',
   bool allowDemoData = false,
 }) {
   return validateProductionConfig(
@@ -16,6 +18,7 @@ List<String> validate({
     supabaseUrl: supabaseUrl,
     supabaseAnonKey: supabaseAnonKey,
     remoteApiBaseUrl: remoteApiBaseUrl,
+    izmirOpenApiUrl: izmirOpenApiUrl,
     allowDemoData: allowDemoData,
   );
 }
@@ -79,6 +82,27 @@ void main() {
   test('bilinmeyen kaynak adı production hatasıdır', () {
     expect(validate(requestedSource: 'scrape').single, contains('Bilinmeyen'));
   });
+
+  test('production resmî İzmir OpenAPI yapılandırmasını kabul eder', () {
+    expect(validate(requestedSource: 'izmir_open_api'), isEmpty);
+  });
+
+  test(
+    'production İzmir OpenAPI yalnızca resmî HTTPS endpointini kabul eder',
+    () {
+      expect(
+        validate(requestedSource: 'izmir_open_api', izmirOpenApiUrl: '').single,
+        contains('IZMIR_OPEN_API_URL'),
+      );
+      expect(
+        validate(
+          requestedSource: 'izmir_open_api',
+          izmirOpenApiUrl: 'https://example.com/nobetcieczaneler',
+        ).single,
+        contains('resmî HTTPS endpoint'),
+      );
+    },
+  );
 
   test('staging ortamında da denetim uygulanmaz (yalnızca production)', () {
     expect(

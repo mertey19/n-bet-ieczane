@@ -26,6 +26,7 @@ List<String> validateProductionConfig({
   required String supabaseUrl,
   required String supabaseAnonKey,
   required String remoteApiBaseUrl,
+  required String izmirOpenApiUrl,
   required bool allowDemoData,
 }) {
   if (environment != AppEnvironment.production) return const [];
@@ -57,6 +58,24 @@ List<String> validateProductionConfig({
         errors.add(
           'Production build localhost API adresi kullanamaz '
           '($remoteApiBaseUrl).',
+        );
+      }
+    case 'izmir_open_api':
+      final uri = Uri.tryParse(izmirOpenApiUrl);
+      if (izmirOpenApiUrl.isEmpty) {
+        errors.add('IZMIR_OPEN_API_URL production için zorunludur.');
+      } else if (_isDevelopmentUrl(izmirOpenApiUrl)) {
+        errors.add(
+          'Production build localhost İzmir API adresi kullanamaz '
+          '($izmirOpenApiUrl).',
+        );
+      } else if (uri == null ||
+          uri.scheme != 'https' ||
+          uri.host != 'openapi.izmir.bel.tr' ||
+          uri.path != '/api/ibb/nobetcieczaneler') {
+        errors.add(
+          'IZMIR_OPEN_API_URL resmî HTTPS endpoint olmalıdır: '
+          'https://openapi.izmir.bel.tr/api/ibb/nobetcieczaneler',
         );
       }
     default:

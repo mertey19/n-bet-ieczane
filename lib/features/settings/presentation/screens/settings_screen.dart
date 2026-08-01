@@ -39,6 +39,7 @@ class SettingsScreen extends ConsumerWidget {
       DutyDataSourceKind.mock => l10n.dataSourceMock,
       DutyDataSourceKind.supabase => l10n.dataSourceSupabase,
       DutyDataSourceKind.remote => l10n.dataSourceRemote,
+      DutyDataSourceKind.izmirOpenApi => l10n.dataSourceIzmirOpenApi,
     };
 
     return Scaffold(

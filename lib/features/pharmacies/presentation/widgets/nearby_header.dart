@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../core/network/connectivity_providers.dart';
 import '../../../../core/routing/routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -231,8 +232,22 @@ class _StatusBanners extends ConsumerWidget {
     final isOnline = ref.watch(isOnlineProvider);
     final result = ref.watch(dutyPharmaciesProvider).valueOrNull;
     final locationState = ref.watch(locationControllerProvider);
+    final region = ref.watch(regionControllerProvider);
 
     final banners = <Widget>[];
+    final coverageCity = AppConfig.dataCoverageCity;
+    if (coverageCity != null && region != null && region.city != coverageCity) {
+      banners.add(
+        InfoBanner(
+          icon: Icons.location_city_rounded,
+          message: l10n.dataCoverageCityOnly(coverageCity),
+          background: theme.colorScheme.secondaryContainer,
+          foreground: theme.colorScheme.onSecondaryContainer,
+          actionLabel: l10n.changeRegion,
+          onAction: () => context.push(AppRoutes.regionPicker),
+        ),
+      );
+    }
     if (!isOnline) {
       banners.add(
         InfoBanner(

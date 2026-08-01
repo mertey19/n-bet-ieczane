@@ -156,6 +156,13 @@
   "dataSourceMock": "Demo data (fictional)",
   "dataSourceSupabase": "Supabase",
   "dataSourceRemote": "Custom API",
+  "dataSourceIzmirOpenApi": "İzmir Metropolitan Municipality Open Data",
+  "dataCoverageCityOnly": "Official duty data is currently available only for {city}.",
+  "@dataCoverageCityOnly": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
   "settingsClearCache": "Clear cache",
   "settingsClearCacheConfirm": "The saved duty list will be deleted. Offline access will be unavailable until the next successful update. Continue?",
   "settingsCacheCleared": "Cache cleared",

@@ -217,6 +217,13 @@
   "dataSourceMock": "Demo veri (kurgusal)",
   "dataSourceSupabase": "Supabase",
   "dataSourceRemote": "Özel API",
+  "dataSourceIzmirOpenApi": "İzmir Büyükşehir Belediyesi Açık Veri",
+  "dataCoverageCityOnly": "Resmî nöbet verisi şu anda yalnızca {city} için sunuluyor.",
+  "@dataCoverageCityOnly": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
   "settingsClearCache": "Önbelleği temizle",
   "settingsClearCacheConfirm": "Kaydedilmiş nöbet listesi silinecek. Çevrimdışı erişim bir sonraki başarılı güncellemeye kadar kullanılamaz. Devam edilsin mi?",
   "settingsCacheCleared": "Önbellek temizlendi",

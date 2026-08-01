@@ -932,6 +932,18 @@ abstract class AppLocalizations {
   /// **'Özel API'**
   String get dataSourceRemote;
 
+  /// No description provided for @dataSourceIzmirOpenApi.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzmir Büyükşehir Belediyesi Açık Veri'**
+  String get dataSourceIzmirOpenApi;
+
+  /// No description provided for @dataCoverageCityOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Resmî nöbet verisi şu anda yalnızca {city} için sunuluyor.'**
+  String dataCoverageCityOnly(String city);
+
   /// No description provided for @settingsClearCache.
   ///
   /// In tr, this message translates to:

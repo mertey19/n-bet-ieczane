@@ -8,8 +8,8 @@
 - [ ] Secret taraması temiz (`rg -n -i "service_role|api.?key|secret|password|bearer|private.?key|access.?token" lib android ios supabase`)
 
 ## Veri
-- [ ] `APP_DATA_SOURCE` üretimde `supabase` (veya izinli `remote`)
-- [ ] Gerçek veri kaynağı bağlı ve `get_duty_pharmacies` dolu sonuç dönüyor
+- [x] `APP_DATA_SOURCE=izmir_open_api` ve resmî HTTPS endpoint yapılandırıldı
+- [x] İzmir Büyükşehir Belediyesi Açık Veri endpoint'i dolu sonuç dönüyor
 - [ ] Demo modda YAYINLANMAYACAKSA: mock ile yayın yapılacaksa mağaza
       metninde demo uyarısının korunduğu doğrulandı
 - [ ] Migration'lar üretim projesine uygulandı (`supabase db push`)

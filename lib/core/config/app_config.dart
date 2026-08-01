@@ -5,7 +5,7 @@ import 'env.dart';
 enum AppEnvironment { development, staging, production }
 
 /// Nöbet verisinin okunacağı kaynak türü.
-enum DutyDataSourceKind { mock, supabase, remote }
+enum DutyDataSourceKind { mock, supabase, remote, izmirOpenApi }
 
 /// Desteklenen harita sağlayıcıları.
 ///
@@ -140,10 +140,22 @@ abstract final class AppConfig {
         return isProduction
             ? DutyDataSourceKind.remote
             : DutyDataSourceKind.mock;
+      case 'izmir_open_api':
+        if (Env.izmirOpenApiUrl.isNotEmpty) {
+          return DutyDataSourceKind.izmirOpenApi;
+        }
+        return isProduction
+            ? DutyDataSourceKind.izmirOpenApi
+            : DutyDataSourceKind.mock;
       default:
         return DutyDataSourceKind.mock;
     }
   }
+
+  /// Seçilen kaynak yalnızca tek bir ili kapsıyorsa o il; ülke geneli veya
+  /// demo kaynaklarda `null`.
+  static String? get dataCoverageCity =>
+      dutyDataSource == DutyDataSourceKind.izmirOpenApi ? 'İzmir' : null;
 
   /// Mock kaynak kullanılıyorsa arayüzde "Demo veri" etiketi gösterilir.
   static bool get isDemoData => dutyDataSource == DutyDataSourceKind.mock;

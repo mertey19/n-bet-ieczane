@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../core/utils/turkish_strings.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../data/turkey_provinces.dart';
@@ -121,11 +122,21 @@ class _ProvinceList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final recents = ref.watch(recentRegionsProvider);
-    final filtered = query.isEmpty
+    final coverageCity = AppConfig.dataCoverageCity;
+    final availableProvinces = coverageCity == null
         ? turkeyProvinces
         : [
             for (final province in turkeyProvinces)
+              if (province.name == coverageCity) province,
+          ];
+    final recents = [
+      for (final recent in ref.watch(recentRegionsProvider))
+        if (coverageCity == null || recent.city == coverageCity) recent,
+    ];
+    final filtered = query.isEmpty
+        ? availableProvinces
+        : [
+            for (final province in availableProvinces)
               if (containsTr(province.name, query)) province,
           ];
 

@@ -122,4 +122,31 @@ void main() {
     expect(district.fromCache, isTrue);
     expect(inner.callCount, 2);
   });
+
+  test('farklı veri kaynaklarının önbellekleri birbirine karışmaz', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final cache = LocalCacheService(prefs);
+    final oldSource = _FakeSource([model]);
+    final newModel = model.copyWith(id: 'izmir-p1', source: 'izmir_open_api');
+    final newSource = _FakeSource([newModel]);
+    final oldCached = CachedPharmacyDutyDataSource(
+      inner: oldSource,
+      cache: cache,
+      cacheNamespace: 'supabase',
+      clock: () => now,
+    );
+    final newCached = CachedPharmacyDutyDataSource(
+      inner: newSource,
+      cache: cache,
+      cacheNamespace: 'izmirOpenApi',
+      clock: () => now,
+    );
+
+    await oldCached.fetch(city: 'İzmir');
+    final result = await newCached.fetch(city: 'İzmir');
+
+    expect(result.fromCache, isFalse);
+    expect(result.models.single.id, 'izmir-p1');
+    expect(newSource.callCount, 1);
+  });
 }
