@@ -1,0 +1,11 @@
+{
+  "name": "nobetci-eczanem-db-tests",
+  "private": true,
+  "description": "Yerel PostgreSQL/Supabase üzerinde RLS, RPC ve veri bütünlüğü testleri",
+  "scripts": {
+    "test": "node run_db_tests.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}

@@ -1,0 +1,70 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Ortam degiskenleri (gercek anahtarlar asla commit edilmez)
+.env
+.env.local
+.env.*.local
+.env.staging
+.env.production
+# *.example dosyalari commit edilir; gercek degerli kopyalar edilmez.
+
+# Android upload imzalama bilgileri ve anahtar dosyalari
+/android/key.properties
+*.jks
+*.keystore
+
+# Arac ciktilari (rapor dosyalari gecici uretimdir)
+/tool/out/
+
+# Supabase CLI yerel baglanti metadatasi
+/supabase/.temp/
+/node_modules/
+
+# Magaza/kurulum paketleri GitHub Releases veya Play Console ile dagitilir
+*.aab
+*.apk
+*.apks

@@ -1,0 +1,4 @@
+external_id,name,city,district,address,phone,latitude,longitude,duty_start,duty_end
+example-001,Merkez Demo Eczanesi,Ankara,Çankaya,"Örnek Mahallesi, Test Caddesi No:1",03120000000,39.9208,32.8541,2026-07-30T19:00:00+03:00,2026-07-31T09:00:00+03:00
+example-002,Sağlık Demo Eczanesi,Ankara,Keçiören,"Örnek Mahallesi, Deneme Sokak No:12",03120000001,39.9812,32.8631,2026-07-30T19:00:00+03:00,2026-07-31T09:00:00+03:00
+example-003,Umut Demo Eczanesi,İzmir,Konak,"Örnek Mahallesi, Sahil Caddesi No:5",,,,2026-07-30T00:00:00+03:00,2026-07-31T00:00:00+03:00

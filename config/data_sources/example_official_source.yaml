@@ -1,0 +1,42 @@
+# Örnek resmî kaynak profili — ŞABLON, gerçek bir kaynak değildir.
+#
+# Yeni bir resmî/izinli kaynak bağlanacağında bu dosya kopyalanır,
+# alan eşlemesi kaynağın gerçek şemasına göre doldurulur ve `enabled: true`
+# yapılır. Credential (URL/token) bu dosyaya YAZILMAZ; yalnızca environment
+# variable ADLARI referans verilir. Ayrıntı: docs/data_source_contract.md
+
+id: example_official_source
+name: Example Official Source
+enabled: false
+format: rest            # json (yerel dosya) | csv (yerel dosya) | rest (uzak)
+timezone: Europe/Istanbul
+priority: 10            # küçük değer = yüksek öncelik
+
+# Adres ve token environment'tan okunur; profile gömülmez.
+url_env: DUTY_IMPORT_API_URL
+token_env: DUTY_IMPORT_API_TOKEN
+
+# JSON kökünden kayıt listesine yol (kök doğrudan dizi ise boş bırakın).
+root_path: data.items
+
+field_mapping:
+  external_id: id
+  name: pharmacy_name
+  city: province
+  district: district
+  address: address
+  phone: phone
+  latitude: lat
+  longitude: lng
+  duty_start: start_at
+  duty_end: end_at
+
+pagination:
+  type: none            # none | page (cursor: yapı hazır, henüz desteklenmiyor)
+  page_param: page
+  size_param: per_page
+  page_size: 500
+
+http:
+  timeout_seconds: 20
+  retries: 2

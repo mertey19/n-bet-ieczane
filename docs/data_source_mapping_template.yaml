@@ -1,0 +1,56 @@
+# Veri kaynağı alan eşleme şablonu
+#
+# Amaç: Yeni bir resmî/izinli kaynağın ham alanlarını uygulamanın normalize
+# şemasına eşlerken kullanılan çalışma belgesi. Doldurulduktan sonra değerler
+# config/data_sources/<kaynak_id>.yaml profil dosyasına aktarılır ve
+# `dart run tool/import_duty_pharmacies.dart validate --source <kaynak_id>`
+# ile doğrulanır.
+#
+# KURALLAR:
+#  * Bu dosyaya credential (URL, token, şifre) YAZILMAZ; yalnızca environment
+#    variable ADLARI yazılır.
+#  * Kaynağın kişisel veri içeren alanları (varsa) EŞLENMEZ; nota düşülür ve
+#    due diligence listesinde KVKK değerlendirmesi yapılır.
+
+meta:
+  source_id: ""              # ör. ankara_eczaci_odasi
+  source_name: ""            # görünen ad
+  contact: ""                # kaynak teknik irtibat (e-posta)
+  permission_reference: ""   # yazılı izin belgesi tarihi/sayısı
+  attribution_text: ""       # kaynak gösterme metni (kaynak istiyorsa)
+  update_frequency: ""       # ör. "her gün 18:30, gün içi değişiklik anlık"
+  format: ""                 # rest | json | csv
+  timezone: Europe/Istanbul  # kaynak zaman dilimi (yerel saat kabulü tehlikelidir)
+
+# Uygulamanın normalize şeması (SOL) <- kaynağın ham alan adı (SAĞ).
+# Kaynakta karşılığı olmayan opsiyonel alanlar boş bırakılır.
+field_mapping:
+  external_id: ""    # zorunlu değil ama ŞİDDETLE önerilir (kalıcı eczane no)
+  name: ""           # zorunlu
+  city: ""           # zorunlu (il)
+  district: ""       # zorunlu (ilçe)
+  address: ""        # zorunlu
+  phone: ""          # opsiyonel; eksikse arayüz "telefon yok" gösterir
+  latitude: ""       # opsiyonel; geçersizse koordinat düşürülür, kayıt kalır
+  longitude: ""      # opsiyonel
+  duty_start: ""     # zorunlu; ISO 8601 veya belgelenmiş yerel biçim
+  duty_end: ""       # zorunlu
+
+# Ham değer -> normalize değer dönüşüm notları.
+value_notes:
+  date_format: ""          # ör. "yyyy-MM-dd HH:mm (timezone yok -> Europe/Istanbul varsay)"
+  city_normalization: ""   # ör. "BÜYÜK harf geliyor; Türkçe başlık düzenine çevrilir"
+  phone_format: ""         # ör. "5xxxxxxxxx geliyor; 0 öneki eklenir"
+  duty_window_quirks: ""   # ör. "gece nöbeti ertesi gün 08:00'de biter"
+
+# Beklenen hacim ve kalite taban çizgisi (pilot ölçümleriyle doldurulur).
+baseline:
+  expected_daily_records: 0
+  missing_phone_ratio: null
+  missing_coord_ratio: null
+  known_issues: []
+
+# Kaynak erişimi (yalnızca env ADLARI).
+access:
+  url_env: DUTY_IMPORT_API_URL
+  token_env: DUTY_IMPORT_API_TOKEN

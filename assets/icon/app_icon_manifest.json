@@ -1,0 +1,22 @@
+{
+  "name": "Nobetci Eczanem location-pin app icon",
+  "version": 4,
+  "canvas": "square launcher-icon master",
+  "palette": {
+    "background": "#B90014 deep pharmacy red",
+    "foreground": "#FFFFFF white with red symbol"
+  },
+  "files": {
+    "full": "app_icon.png",
+    "adaptive_foreground": "app_icon_foreground.png",
+    "approved_reference": "app_icon_reference.png"
+  },
+  "concept": "A white location pin containing an original red pharmacy mortar-and-pestle symbol.",
+  "generation": "OpenAI built-in image editing from the existing app-icon composition.",
+  "constraints": [
+    "No text",
+    "No cross, plus, crescent, or protected medical emblem",
+    "Keep the mortar-and-pestle readable at small sizes",
+    "Adaptive-icon safe margins"
+  ]
+}

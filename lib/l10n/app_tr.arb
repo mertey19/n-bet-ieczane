@@ -1,0 +1,274 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Nöbetçi Eczanem",
+  "navNearby": "Yakınımda",
+  "navMap": "Harita",
+  "navFavorites": "Favoriler",
+  "navSettings": "Ayarlar",
+
+  "onboardingTitle": "Size en yakın nöbetçi eczaneyi bulalım",
+  "onboardingBody": "Konum izni verirseniz bulunduğunuz yere en yakın nöbetçi eczaneleri mesafeleriyle birlikte anında gösterebiliriz. İzin vermek istemezseniz şehir ve ilçe seçerek de kullanabilirsiniz.",
+  "onboardingPrivacyNote": "Konumunuz yalnızca mesafe hesaplamak için cihazınızda kullanılır; açık izniniz olmadan kaydedilmez ve paylaşılmaz.",
+  "onboardingUseLocation": "Konumumla devam et",
+  "onboardingPickCity": "Şehir seçerek devam et",
+
+  "regionPickerTitle": "Şehir seçin",
+  "districtPickerTitle": "{city} ilçeleri",
+  "@districtPickerTitle": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "regionSearchHint": "Şehir veya ilçe ara",
+  "regionUseMyLocation": "Konumumu kullan",
+  "regionRecent": "Son kullanılanlar",
+  "regionAllDistricts": "Tüm ilçeler",
+
+  "dutyBadgeOnDuty": "Nöbetçi",
+  "dutyBadgeUpcoming": "Nöbet başlangıcı: {time}",
+  "@dutyBadgeUpcoming": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "dutyBadgeEnded": "Nöbet sona erdi",
+  "verifiedBadge": "Doğrulanmış",
+  "dutyHoursLabel": "Nöbet saatleri",
+
+  "distanceApprox": "~{distance}",
+  "@distanceApprox": {
+    "description": "Kuş uçuşu yaklaşık mesafe",
+    "placeholders": {
+      "distance": {"type": "String"}
+    }
+  },
+  "travelDurationMinutes": "{minutes} dk",
+  "@travelDurationMinutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+
+  "call": "Ara",
+  "directions": "Yol tarifi",
+  "showOnMap": "Haritada göster",
+  "details": "Detay",
+  "retry": "Tekrar dene",
+  "cancel": "Vazgeç",
+  "ok": "Tamam",
+  "close": "Kapat",
+  "share": "Paylaş",
+  "copyAddress": "Adresi kopyala",
+  "addressCopied": "Adres panoya kopyalandı",
+  "reportIssue": "Bilgi hatası bildir",
+
+  "favoriteAdd": "Favorilere ekle",
+  "favoriteRemove": "Favorilerden çıkar",
+  "addedToFavorites": "Favorilere eklendi",
+  "removedFromFavorites": "Favorilerden çıkarıldı",
+
+  "selectRegionCta": "Bölge seçin",
+  "refreshTooltip": "Konumu ve listeyi yenile",
+  "demoDataBadge": "Demo veri",
+
+  "relativeJustNow": "az önce",
+  "relativeMinutesAgo": "{minutes} dakika önce",
+  "@relativeMinutesAgo": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "relativeHoursAgo": "{hours} saat önce",
+  "@relativeHoursAgo": {
+    "placeholders": {
+      "hours": {"type": "int"}
+    }
+  },
+  "relativeDaysAgo": "{days} gün önce",
+  "@relativeDaysAgo": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "updatedRelative": "{relative} güncellendi",
+  "@updatedRelative": {
+    "placeholders": {
+      "relative": {"type": "String"}
+    }
+  },
+  "updatedRelativeStale": "Bu bilgi eski olabilir ({relative} güncellendi)",
+  "@updatedRelativeStale": {
+    "placeholders": {
+      "relative": {"type": "String"}
+    }
+  },
+  "verifiedRelative": "{relative} doğrulandı",
+  "@verifiedRelative": {
+    "placeholders": {
+      "relative": {"type": "String"}
+    }
+  },
+  "freshnessUnknown": "Güncelleme zamanı bilinmiyor",
+  "dataSourceLabel": "Veri kaynağı",
+  "sourceSeed": "Başlangıç veri seti",
+  "sourceImport": "Resmî/izinli içe aktarma",
+  "sourceManual": "Elle giriş",
+  "sourceUnknown": "Bilinmeyen kaynak",
+  "actionDemoNotice": "Demo veri: gerçek nöbet bilgisi değildir.",
+  "actionStaleNotice": "Bu bilgi eski olabilir. Yola çıkmadan önce eczaneyi telefonla doğrulayın.",
+  "regionMismatchBanner": "Konumunuz seçili bölgeden yaklaşık {distance} uzakta. Liste, bölge seçiminize göre gösteriliyor.",
+  "@regionMismatchBanner": {
+    "placeholders": {
+      "distance": {"type": "String"}
+    }
+  },
+  "regionFollowLocation": "Konumuma dön",
+
+  "searchHint": "Eczane, ilçe, adres veya telefon ara",
+  "clearSearch": "Aramayı temizle",
+  "filterVerified": "Doğrulanmış",
+  "filterFreshRecords": "Güncel",
+  "filterFavorites": "Favoriler",
+  "emptySearchTitle": "Sonuç bulunamadı",
+  "emptySearchBody": "Arama veya filtre ölçütlerinize uyan eczane yok.",
+  "clearFilters": "Filtreleri temizle",
+  "offlineBanner": "Çevrimdışısınız. Kayıtlı son liste gösteriliyor.",
+  "staleDataWarning": "Bu liste güncel olmayabilir. Son başarılı güncelleme: {time}",
+  "@staleDataWarning": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "locationDeniedBanner": "Konum izni verilmedi. Mesafeler gösterilemiyor; bölgeyi elle seçebilirsiniz.",
+  "locationDeniedForeverBanner": "Konum izni kalıcı olarak reddedildi. İzin vermek için sistem ayarlarını kullanın.",
+  "locationServiceOffBanner": "Konum servisi kapalı. Mesafeler için konumu açın veya bölgeyi elle seçin.",
+  "locationFailedBanner": "Konum alınamadı. Bölgeyi elle seçebilir veya tekrar deneyebilirsiniz.",
+
+  "sortByDistance": "En yakın",
+  "sortByName": "Ada göre",
+  "sortByDutyEnd": "Nöbet bitişine göre",
+
+  "emergencyModeButton": "Gece Acil Modu",
+  "emergencyModeTitle": "Gece Acil Modu",
+  "emergencyCall": "ARA",
+  "emergencyDirections": "YOL TARİFİ",
+  "emergencyEmpty": "Bu bölge için nöbetçi eczane bulunamadı. Lütfen bölge seçiminizi kontrol edin.",
+  "emergencyStaleWarning": "Bilgiler eski olabilir. Yola çıkmadan önce eczaneyi telefonla doğrulayın.",
+  "emergencyDemoWarning": "Demo veri gösteriliyor; gerçek nöbet bilgisi değildir.",
+
+  "emptyPharmaciesTitle": "Nöbetçi eczane bulunamadı",
+  "emptyPharmaciesBody": "Seçili bölgede şu an için kayıtlı nöbetçi eczane yok. Farklı bir ilçe veya şehir deneyin.",
+  "changeRegion": "Bölgeyi değiştir",
+  "noRegionTitle": "Henüz bölge seçilmedi",
+  "noRegionBody": "Nöbetçi eczaneleri görebilmek için konum izni verin veya şehir seçin.",
+
+  "mapMyLocation": "Konumuma git",
+  "mapBackToList": "Listeye dön",
+  "mapZoomIn": "Yakınlaştır",
+  "mapZoomOut": "Uzaklaştır",
+
+  "detailNotFound": "Eczane bilgisi bulunamadı",
+  "sharePhoneLabel": "Telefon",
+  "shareDutyLabel": "Nöbet",
+  "shareMapLabel": "Harita",
+  "shareUpdatedLabel": "Veri güncelleme",
+  "shareDemoNotice": "Bu bilgi DEMO veridir; gerçek nöbet bilgisi değildir.",
+
+  "reportTitle": "Bilgi hatası bildir",
+  "reportTypeClosed": "Eczane kapalı",
+  "reportTypeWrongPhone": "Telefon numarası yanlış",
+  "reportTypeWrongAddress": "Adres yanlış",
+  "reportTypeWrongLocation": "Haritadaki konum yanlış",
+  "reportTypeWrongDuty": "Nöbet bilgisi yanlış",
+  "reportTypeNotInRegion": "Eczane bu bölgede değil",
+  "reportTypeDuplicate": "Mükerrer kayıt",
+  "reportTypeOther": "Diğer",
+  "reportDescriptionRequired": "Bu bildirim türü için açıklama zorunludur.",
+  "reportCooldown": "Bu eczane için kısa süre önce bir bildirim gönderdiniz. Lütfen daha sonra tekrar deneyin.",
+  "reportDescriptionHint": "İsteğe bağlı açıklama (kişisel bilgi yazmayın)",
+  "reportIncludeLocation": "Cihaz konumumu rapora ekle",
+  "reportIncludeLocationNote": "İsteğe bağlıdır; yalnızca hatanın yerini doğrulamak için kullanılır.",
+  "reportSubmit": "Raporu gönder",
+  "reportSuccess": "Teşekkürler, bildiriminiz alındı.",
+
+  "favoritesTitle": "Favoriler",
+  "favoritesSubtitle": "Kaydettiğiniz eczanelere buradan hızlıca ulaşabilirsiniz.",
+  "favoritesSearchHint": "Favorilerimde ara...",
+  "favoritesTipTitle": "Biliyor muydunuz?",
+  "favoritesTipBody": "Favorilerinize eklediğiniz eczanelerin adres bilgilerine çevrimdışıyken de ulaşabilirsiniz.",
+  "favoriteUnlisted": "Bu eczane güncel nöbet listesinde yer almıyor.",
+  "favoritesEmptyTitle": "Henüz favori eczaneniz yok",
+  "favoritesEmptyBody": "Eczane kartındaki kalp simgesine dokunarak favorilerinize ekleyebilirsiniz.",
+
+  "settingsTitle": "Ayarlar",
+  "settingsAppearance": "Görünüm",
+  "themeSystem": "Sistem temasını izle",
+  "themeLight": "Açık tema",
+  "themeDark": "Koyu tema",
+  "settingsRegion": "Bölge",
+  "settingsChangeRegion": "Şehir veya ilçeyi değiştir",
+  "settingsNotifications": "Bildirimler",
+  "notificationsComingSoon": "Bildirim gönderimi bu sürümde henüz aktif değil; tercihleriniz kaydedilir ve özellik açıldığında uygulanır.",
+  "notifDutyChanges": "Favori bölgemde nöbetçi eczane değişince",
+  "notifDataUpdates": "Veri güncellenince",
+  "notifCritical": "Kritik sistem duyuruları",
+  "settingsData": "Veri",
+  "settingsDataSource": "Veri kaynağı",
+  "dataSourceMock": "Demo veri (kurgusal)",
+  "dataSourceSupabase": "Supabase",
+  "dataSourceRemote": "Özel API",
+  "settingsClearCache": "Önbelleği temizle",
+  "settingsClearCacheConfirm": "Kaydedilmiş nöbet listesi silinecek. Çevrimdışı erişim bir sonraki başarılı güncellemeye kadar kullanılamaz. Devam edilsin mi?",
+  "settingsCacheCleared": "Önbellek temizlendi",
+  "settingsAbout": "Hakkında",
+  "settingsVersion": "Sürüm {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+  "privacyNote": "Konumunuz açık izniniz olmadan sunucuya gönderilmez ve kalıcı olarak saklanmaz.",
+
+  "errorNetwork": "İnternet bağlantısı yok ya da sunucuya ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
+  "errorServer": "Sunucuda bir sorun oluştu. Lütfen kısa bir süre sonra tekrar deneyin.",
+  "errorLocationServiceDisabled": "Konum servisi kapalı. Ayarlardan konumu açabilir veya şehri elle seçebilirsiniz.",
+  "errorLocationPermission": "Konum izni verilmedi. Şehir seçerek devam edebilirsiniz.",
+  "errorLocationPermissionPermanent": "Konum izni kalıcı olarak reddedilmiş. İzin vermek için sistem ayarlarını açın ya da şehri elle seçin.",
+  "errorLocationUnavailable": "Konum şu anda alınamadı. Tekrar deneyin veya şehri elle seçin.",
+  "errorNoResults": "Seçili bölgede nöbetçi eczane bulunamadı.",
+  "errorRegionNotSelected": "Önce bir şehir seçin veya konum izni verin.",
+  "errorLaunchFailed": "İlgili uygulama açılamadı. Cihazınızda uygun bir uygulama olduğundan emin olun.",
+  "errorNoCachedData": "Çevrimdışısınız ve kayıtlı veri bulunamadı. Bağlantı kurulduğunda tekrar deneyin.",
+  "errorRateLimited": "Kısa sürede çok fazla istek gönderildi. Lütfen birkaç dakika sonra tekrar deneyin.",
+  "errorUnauthorized": "Bu işlem için yetkiniz yok veya oturum geçersiz.",
+  "errorNotFound": "İstenen kayıt bulunamadı.",
+  "errorConflict": "Kayıt çakışması oluştu; lütfen tekrar deneyin.",
+  "errorValidationRejected": "Gönderilen bilgi sunucu tarafından kabul edilmedi.",
+
+  "configErrorTitle": "Yapılandırma hatası",
+  "configErrorBody": "Uygulama, üretim yapılandırması eksik veya hatalı olduğu için başlatılamadı. Bu ekran son kullanıcı verisi içermez; kurulum ekibinin aşağıdaki maddeleri düzeltmesi gerekir.",
+
+  "safetyCallVerify": "Nöbet bilgileri değişebilir. Yola çıkmadan önce eczaneyi telefonla doğrulayın.",
+
+  "dataStatusTitle": "Veri Durumu",
+  "dataStatusSource": "Aktif veri kaynağı",
+  "dataStatusLastUpdate": "Son başarılı güncelleme",
+  "dataStatusLastVerified": "Son doğrulama",
+  "dataStatusCache": "Önbellek durumu",
+  "dataStatusCacheLive": "Canlı veri gösteriliyor",
+  "dataStatusCacheFresh": "Önbellekten gösteriliyor (taze)",
+  "dataStatusCacheStale": "Önbellekten gösteriliyor (eski olabilir)",
+  "dataStatusRegion": "Seçili bölge",
+  "dataStatusLastError": "Son hata",
+  "dataStatusRefresh": "Şimdi yenile",
+  "dataStatusNoData": "Henüz veri yüklenmedi",
+  "dataStatusDevDetails": "Teknik detaylar (geliştirme)",
+  "privacyPolicyLinkTitle": "Gizlilik Politikası",
+  "privacyPolicyLinkSubtitle": "Tarayıcıda aç",
+  "contactSectionTitle": "İletişim",
+  "addressSectionTitle": "Adres Bilgisi",
+  "dataStatusEnvironment": "Ortam",
+  "stagingBadge": "Staging",
+  "stagingEnvironmentNotice": "Staging (test ortamı) — veriler gerçek nöbet bilgisi olmayabilir.",
+  "errorUnexpected": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "external_id": "example-001",
+    "name": "Merkez Demo Eczanesi",
+    "city": "Ankara",
+    "district": "Çankaya",
+    "address": "Örnek Mahallesi, Test Caddesi No:1",
+    "phone": "03120000000",
+    "latitude": 39.9208,
+    "longitude": 32.8541,
+    "duty_start": "2026-07-30T19:00:00+03:00",
+    "duty_end": "2026-07-31T09:00:00+03:00"
+  },
+  {
+    "external_id": "example-002",
+    "name": "Sağlık Demo Eczanesi",
+    "city": "Ankara",
+    "district": "Keçiören",
+    "address": "Örnek Mahallesi, Deneme Sokak No:12",
+    "phone": "03120000001",
+    "latitude": 39.9812,
+    "longitude": 32.8631,
+    "duty_start": "2026-07-30T19:00:00+03:00",
+    "duty_end": "2026-07-31T09:00:00+03:00"
+  },
+  {
+    "external_id": "example-003",
+    "name": "Umut Demo Eczanesi",
+    "city": "İzmir",
+    "district": "Konak",
+    "address": "Örnek Mahallesi, Sahil Caddesi No:5",
+    "phone": null,
+    "latitude": null,
+    "longitude": null,
+    "duty_start": "2026-07-30T00:00:00+03:00",
+    "duty_end": "2026-07-31T00:00:00+03:00"
+  }
+]

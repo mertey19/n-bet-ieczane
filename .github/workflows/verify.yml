@@ -1,0 +1,185 @@
+# Nobetci Eczanem - dogrulama pipeline'i.
+#
+# Proje henuz bir GitHub deposunda DEGIL; bu dosya gelecekteki repo icin
+# hazirdir ve yerelde yalnizca syntax acisindan dogrulanmistir (CI CALISTI
+# iddiasi yoktur).
+#
+# Beklenen repository secret ADLARI (degerler asla bu dosyaya yazilmaz):
+#   UPLOAD_KEYSTORE_BASE64  : upload-keystore.jks'in base64'u (yalnizca release job)
+#   KEYSTORE_PASSWORD       : keystore parolasi
+#   KEY_ALIAS               : anahtar takma adi
+#   KEY_PASSWORD            : anahtar parolasi
+#   SUPABASE_ACCESS_TOKEN   : (opsiyonel, manuel deploy workflow'u icin; PR'da KULLANILMAZ)
+#
+# Kurallar:
+#   * Pull request'lerde production deploy YAPILMAZ (deploy job'u yoktur;
+#     imzalama yalnizca main push + secret varliginda calisir).
+#   * Secret degerleri log'a yazdirilmaz.
+
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.44.0"
+
+jobs:
+  flutter-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Flutter kurulumu (cache'li)
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Bagimliliklar
+        run: flutter pub get
+
+      - name: Localization uretimi
+        run: flutter gen-l10n
+
+      - name: Format kontrolu
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Unit + widget testleri (rapor dosyali)
+        run: flutter test --reporter expanded --file-reporter json:build/test-report.json
+
+      - name: Staging yapilandirma testleri
+        run: flutter test --dart-define=APP_ENV=staging test/features/settings test/core/config
+
+      - name: Guvenli statik secret taramasi
+        run: |
+          set -e
+          # JWT / ozel anahtar / Supabase token desenleri; pubspec.lock haric.
+          if grep -rInE 'eyJ[A-Za-z0-9_-]{25,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----|sbp_[a-f0-9]{20,}' \
+              --include='*.dart' --include='*.ts' --include='*.js' --include='*.kt' \
+              --include='*.kts' --include='*.yaml' --include='*.yml' --include='*.json' \
+              --include='*.md' --exclude='pubspec.lock' \
+              --exclude-dir=build --exclude-dir=.dart_tool .; then
+            echo '::error::Olasi secret sizintisi bulundu'; exit 1
+          fi
+          # Gercek env/keystore dosyalari repoya girmemeli.
+          for f in .env .env.staging .env.production android/key.properties; do
+            if [ -f "$f" ]; then echo "::error::$f repoda olmamali"; exit 1; fi
+          done
+
+      - name: Debug APK
+        run: flutter build apk --debug
+
+      - name: Test raporu artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: build/test-report.json
+          if-no-files-found: ignore
+
+  backend-verify:
+    # Yerel Windows zincirinin (verify_local_backend.ps1) Linux karsiligi:
+    # ayni SQL bootstrap + ayni test dosyalari, sistem PostgreSQL ve Deno ile.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: pg istemcisi
+        run: npm install pg
+
+      - name: Sema + seed + DB testleri (52)
+        env:
+          PGPORT: "55432"
+          NODE_PATH: ${{ github.workspace }}/node_modules
+        run: |
+          set -e
+          run_sql() { node -e "
+            const fs=require('fs');const {Client}=require('pg');
+            (async()=>{const c=new Client({host:'127.0.0.1',port:55432,user:'postgres',database:'postgres'});
+            await c.connect();try{await c.query(fs.readFileSync(process.argv[1],'utf8'));}
+            catch(e){console.error(e.message);process.exitCode=1;}finally{await c.end();}})()" "$1"; }
+          run_sql supabase/tests/helpers/supabase_compat_bootstrap.sql
+          for f in supabase/migrations/*.sql; do run_sql "$f"; done
+          run_sql supabase/seed.sql
+          cd supabase/tests && node run_db_tests.js
+
+      - name: Edge Function senaryolari (20)
+        run: |
+          deno run --allow-net --allow-env --allow-read \
+            --import-map supabase/tests/edge/import_map.json \
+            supabase/tests/edge/run_edge_tests.ts
+
+  # Release imzalama yalnizca main push'unda ve secret'lar tanimliysa calisir.
+  # PR'lardan TETIKLENMEZ; production deploy bu workflow'da YOKTUR.
+  release-build:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [flutter-verify, backend-verify]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Keystore hazirla (yalnizca secret tanimliysa)
+        id: keystore
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$UPLOAD_KEYSTORE_BASE64" ]; then
+            echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload-keystore.jks"
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Keystore secret yok; AAB IMZASIZ uretilecek (magazaya yuklenemez)."
+          fi
+
+      - name: Release AAB
+        env:
+          KEYSTORE_PATH: ${{ steps.keystore.outputs.available == 'true' && format('{0}/upload-keystore.jks', runner.temp) || '' }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          flutter pub get
+          flutter build appbundle --release
+
+      - name: AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
